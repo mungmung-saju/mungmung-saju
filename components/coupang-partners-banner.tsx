@@ -1,8 +1,8 @@
-'use client'
+﻿'use client'
 
 import { useState } from 'react'
 
-const COUPANG_LINK = 'https://coupa.ng/임시주소'
+const COUPANG_LINK = 'https://link.coupang.com/a/ertZY8RfoG'
 
 export function CoupangPartnersBanner() {
   const [isVisible, setIsVisible] = useState(true)
