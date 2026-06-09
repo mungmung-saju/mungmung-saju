@@ -1,58 +1,34 @@
-import { Heart, Sparkles, Clover, PawPrint } from 'lucide-react'
-import { MenuButton } from '@/components/menu-button'
+import { MartChecker } from '@/components/mart/mart-checker'
 
+/**
+ * 메인 페이지 — 대형마트 휴무일 조회 + 쿠팡프레시 전환
+ */
 export default function Page() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 pb-10 pt-12">
-      {/* 헤더 */}
-      <header className="flex flex-col items-center gap-3 text-center">
+    <main className="mx-auto min-h-screen w-full max-w-lg bg-gradient-to-b from-sky-50/80 to-white px-4 pb-10 pt-8 sm:px-6 sm:pt-10">
+      {/* 사이트 헤더 */}
+      <header className="mb-8 text-center">
         <span
-          className="flex size-20 items-center justify-center rounded-full bg-primary text-5xl shadow-sm"
-          aria-hidden="true"
+          className="mb-3 inline-flex size-16 items-center justify-center rounded-2xl bg-white text-4xl shadow-md"
+          aria-hidden
         >
-          🐾
+          🛒
         </span>
-        <h1 className="font-heading text-3xl text-foreground">멍멍사주</h1>
-        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          우리 강아지와 나의 인연,
+        <h1 className="font-heading text-2xl font-bold leading-tight text-gray-900 sm:text-3xl">
+          오늘 마트 쉬나요?
+        </h1>
+        <p className="mt-1.5 text-sm font-medium text-sky-600">
+          대형마트 휴무일 &amp; 장보기
+        </p>
+        <p className="mx-auto mt-3 max-w-sm text-pretty text-xs leading-relaxed text-gray-500">
+          이마트·홈플러스·롯데마트 정기 휴무일을 확인하고,
           <br />
-          오늘의 운세까지 귀엽게 알아봐요
+          마트가 쉬는 날엔 쿠팡프레시로 편하게 장보세요.
         </p>
       </header>
 
-      {/* 메뉴 버튼들 */}
-      <section className="mt-10 flex flex-col gap-4" aria-label="메뉴">
-        <MenuButton
-          emoji="🐶"
-          title="강아지와의 궁합"
-          description="우리 댕댕이와 나의 찰떡 궁합 점수는?"
-          icon={<Heart className="size-4 text-rose-400" />}
-          accentClass="bg-secondary"
-          href="/compatibility"
-        />
-        <MenuButton
-          emoji="🙋‍♀️"
-          title="주인 사주보기"
-          description="생년월일로 알아보는 나의 타고난 기질"
-          icon={<Sparkles className="size-4 text-amber-400" />}
-          accentClass="bg-accent"
-          href="/owner"
-        />
-        <MenuButton
-          emoji="🍀"
-          title="오늘의 운세"
-          description="오늘 하루 나와 반려견의 행운 지수"
-          icon={<Clover className="size-4 text-green-500" />}
-          accentClass="bg-primary"
-          href="/daily"
-        />
-      </section>
-
-      {/* 푸터 */}
-      <footer className="mt-auto flex items-center justify-center gap-1.5 pt-12 text-xs text-muted-foreground">
-        <PawPrint className="size-3.5" />
-        <span>반려인을 위한 작은 사주 한 컵</span>
-      </footer>
+      {/* 핵심 기능 UI */}
+      <MartChecker />
     </main>
   )
 }
